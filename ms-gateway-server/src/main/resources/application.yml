@@ -23,3 +23,26 @@ eureka:
       defaultZone: http://localhost:8761/eureka/
   instance:
     hostname: localhost
+
+# Swagger de todos los microservicios, servido por el Gateway
+springdoc:
+  swagger-ui:
+    path: /doc/swagger-ui.html
+    urls:
+      - name: catalogo
+        url: /docs/catalogo
+      - name: producto
+        url: /docs/producto
+      - name: inventario
+        url: /docs/inventario
+      - name: caja
+        url: /docs/caja
+      - name: compras
+        url: /docs/compras
+      - name: ventas
+        url: /docs/ventas
+      - name: usuarios
+        url: /docs/usuarios
+
+app:
+  secreto: ${APP_SECRETO:secreto-solo-para-desarrollo-local}
