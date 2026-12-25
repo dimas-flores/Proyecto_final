@@ -1,2 +1,2 @@
 import { Categoria } from './categoria';
-export interface Producto { id?: number; nombre: string; precio: number; categoriaId: number; categoria?: Categoria; }
+export interface Producto { id?: number; nombre: string; precio: number; categoriaId: number; categoria?: Categoria; especie?: string; descripcion?: string; imagen?: string; }

@@ -1,0 +1,16 @@
+<a routerLink="/tienda">← {{ i.t('Seguir explorando la tienda', 'Back to the shop') }}</a>
+@if (producto(); as p) {
+  <section class="hero detalle">
+    <img [src]="p.imagen || 'img/carousel-petshop.svg'" [alt]="p.nombre">
+    <div>
+      <small>{{ p.categoria?.nombre }}{{ p.especie ? ' · ' + p.especie : '' }}</small>
+      <h1>{{ p.nombre }}</h1>
+      <p><strong>S/ {{ p.precio | number:'1.2-2' }}</strong> · {{ stock() ? stock() + ' ' + i.t('disponibles', 'in stock') : i.t('Sin existencias', 'Sold out') }}</p>
+      <p>{{ p.descripcion }}</p>
+      <div class="acciones">
+        <button (click)="agregar(p)" [disabled]="!stock()">{{ i.t('Agregar al carrito', 'Add to cart') }}</button>
+        <a class="boton secundario" [href]="consulta(p)" target="_blank" rel="noopener">{{ i.t('Consultar por WhatsApp', 'Ask on WhatsApp') }}</a>
+      </div>
+    </div>
+  </section>
+}

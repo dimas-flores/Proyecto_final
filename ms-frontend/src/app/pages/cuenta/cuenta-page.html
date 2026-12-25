@@ -1,0 +1,28 @@
+@if (sesion.sesion(); as s) {
+  <section class="card">
+    <h2>{{ i.t('Hola', 'Hello') }}, {{ s.nombre }}</h2>
+    <button class="secundario" (click)="salir()">{{ i.t('Cerrar sesión', 'Sign out') }}</button>
+  </section>
+  <section class="card">
+    <h2>{{ i.t('Mis pedidos', 'My orders') }}</h2>
+    <table>
+      <thead><tr><th>N°</th><th>{{ i.t('Fecha', 'Date') }}</th><th>{{ i.t('Productos', 'Items') }}</th><th>Total</th><th>{{ i.t('Estado', 'Status') }}</th></tr></thead>
+      <tbody>
+        @for (p of pedidos(); track p.id) {
+          <tr><td>{{ p.id }}</td><td>{{ p.fecha | date:'dd/MM HH:mm' }}</td><td>@for (d of p.detalles; track $index) { <div>{{ d.cantidad }} x {{ d.producto }}</div> }</td><td>S/ {{ p.total | number:'1.2-2' }}</td><td>{{ p.estado }}</td></tr>
+        } @empty { <tr><td colspan="5">{{ i.t('Aún no tienes pedidos', 'No orders yet') }}</td></tr> }
+      </tbody>
+    </table>
+  </section>
+} @else {
+  <section class="card estrecha">
+    <h2>{{ nuevo() ? i.t('Crear cuenta', 'Create account') : i.t('Iniciar sesión', 'Sign in') }}</h2>
+    <form class="form" (ngSubmit)="enviar()">
+      @if (nuevo()) { <label>{{ i.t('Nombre', 'Name') }} <input name="nombre" [(ngModel)]="nombre" autocomplete="name"></label> }
+      <label>{{ i.t('Correo', 'Email') }} <input name="correo" type="email" [(ngModel)]="correo" autocomplete="email"></label>
+      <label>{{ i.t('Contraseña', 'Password') }} <input name="clave" type="password" [(ngModel)]="clave"></label>
+      <button type="submit">{{ nuevo() ? i.t('Registrarme', 'Register') : i.t('Entrar', 'Sign in') }}</button>
+      <button type="button" class="secundario" (click)="nuevo.set(!nuevo())">{{ nuevo() ? i.t('Ya tengo cuenta', 'I have an account') : i.t('Crear una cuenta', 'Create an account') }}</button>
+    </form>
+  </section>
+}

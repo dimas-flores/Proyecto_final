@@ -1,0 +1,26 @@
+<h1>{{ i.t('Tienda para mascotas', 'Pet shop') }}</h1>
+<div class="filtros">
+  <input type="search" [placeholder]="i.t('Busca alimento, accesorios o cuidado…', 'Search food, accessories or care…')" [ngModel]="busqueda()" (ngModelChange)="busqueda.set($event)">
+  <select [ngModel]="categoriaId()" (ngModelChange)="categoriaId.set($event)">
+    <option [ngValue]="0">{{ i.t('Todas las categorías', 'All categories') }}</option>
+    @for (c of categorias(); track c.id) { <option [ngValue]="c.id">{{ c.nombre }}</option> }
+  </select>
+  <select [ngModel]="especie()" (ngModelChange)="especie.set($event)">
+    <option value="">{{ i.t('Todas las mascotas', 'All pets') }}</option>
+    <option value="Perro">{{ i.t('Perro', 'Dog') }}</option><option value="Gato">{{ i.t('Gato', 'Cat') }}</option><option value="Otros">{{ i.t('Otros', 'Other') }}</option>
+  </select>
+</div>
+<div class="rejilla">
+  @for (p of visibles(); track p.id) {
+    <article class="producto">
+      <a [routerLink]="['/tienda', p.id]"><img [src]="p.imagen || 'img/carousel-petshop.svg'" [alt]="p.nombre" loading="lazy"></a>
+      <div>
+        <small>{{ p.categoria?.nombre }}{{ p.especie ? ' · ' + p.especie : '' }}</small>
+        <h3><a [routerLink]="['/tienda', p.id]">{{ p.nombre }}</a></h3>
+        <strong>S/ {{ p.precio | number:'1.2-2' }}</strong>
+        <small>{{ stock(p.id) ? stock(p.id) + ' ' + i.t('disponibles', 'in stock') : i.t('Sin existencias', 'Sold out') }}</small>
+        <button (click)="agregar(p)" [disabled]="!stock(p.id)">{{ i.t('Agregar al carrito', 'Add to cart') }}</button>
+      </div>
+    </article>
+  } @empty { <p>{{ i.t('No hay productos para mostrar.', 'No products to show.') }}</p> }
+</div>

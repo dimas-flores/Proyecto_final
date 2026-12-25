@@ -1,0 +1,26 @@
+<section class="card">
+  <h2>{{ editandoId() ? 'Editar' : 'Registrar' }} {{ ruta }}</h2>
+  <form [formGroup]="form" (ngSubmit)="guardar()" class="form">
+    <label>Nombre <input formControlName="nombre"></label>
+    <label>DNI o RUC <input formControlName="documento"></label>
+    <label>Teléfono <input formControlName="telefono"></label>
+    @if (form.touched && form.invalid) { <small class="error">Nombre obligatorio; DNI de 8 o RUC de 11 dígitos</small> }
+    <div class="acciones">
+      <button type="submit">{{ editandoId() ? 'Actualizar' : 'Guardar' }}</button>
+      @if (editandoId()) { <button type="button" class="secundario" (click)="cancelar()">Cancelar</button> }
+    </div>
+  </form>
+</section>
+<section class="card">
+  <h2>{{ titulo }}</h2>
+  <button class="secundario" (click)="pdf()">Descargar PDF</button>
+  <table>
+    <thead><tr><th>ID</th><th>Nombre</th><th>Documento</th><th>Teléfono</th><th></th></tr></thead>
+    <tbody>
+      @for (p of lista(); track p.id) {
+        <tr><td>{{ p.id }}</td><td>{{ p.nombre }}</td><td>{{ p.documento }}</td><td>{{ p.telefono }}</td>
+          <td class="acciones"><button class="secundario" (click)="editar(p)">Editar</button><button class="peligro" (click)="eliminar(p)">Eliminar</button></td></tr>
+      } @empty { <tr><td colspan="5">Sin registros</td></tr> }
+    </tbody>
+  </table>
+</section>

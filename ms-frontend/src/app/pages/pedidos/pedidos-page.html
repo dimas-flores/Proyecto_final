@@ -1,0 +1,13 @@
+<section class="card">
+  <h2>Pedidos de la tienda</h2>
+  <table>
+    <thead><tr><th>N°</th><th>Fecha</th><th>Cliente</th><th>Productos</th><th>Total</th><th>Estado</th><th></th></tr></thead>
+    <tbody>
+      @for (p of pedidos(); track p.id) {
+        <tr><td>{{ p.id }}</td><td>{{ p.fecha | date:'dd/MM HH:mm' }}</td><td>{{ p.nombre }}<br><small>{{ p.documento }} · {{ p.telefono }}</small></td>
+          <td>@for (d of p.detalles; track $index) { <div>{{ d.cantidad }} x {{ d.producto }}</div> }</td><td>S/ {{ p.total | number:'1.2-2' }}</td><td>{{ p.estado }}</td>
+          <td>@if (p.estado === 'PENDIENTE') { <button (click)="atender(p)">Atender</button> }</td></tr>
+      } @empty { <tr><td colspan="7">Sin pedidos</td></tr> }
+    </tbody>
+  </table>
+</section>

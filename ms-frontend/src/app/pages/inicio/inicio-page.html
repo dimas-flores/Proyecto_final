@@ -1,0 +1,66 @@
+<section class="hero">
+  <div>
+    <h1>{{ i.t('Medicina para tu mascota.', 'Care for your pet.') }}</h1>
+    <p>{{ i.t('Consulta veterinaria, vacunas, cirugía y hospitalización en Juliaca.', 'Veterinary consultations, vaccinations, surgery and inpatient care in Juliaca.') }}</p>
+    <div class="acciones">
+      <a class="boton" [href]="negocio.whatsapp" target="_blank" rel="noopener">{{ i.t('Separar cita por WhatsApp', 'Book via WhatsApp') }}</a>
+      <a class="boton secundario" routerLink="/tienda">{{ i.t('Ver tienda', 'Browse the shop') }}</a>
+    </div>
+  </div>
+  <img src="img/companeros.jpg" alt="Dos perros paseando juntos al aire libre">
+</section>
+
+<section id="servicios">
+  <h2>{{ i.t('Servicios veterinarios', 'Veterinary services') }}</h2>
+  <div class="rejilla">
+    @for (s of servicios(); track s.id) { <article class="card"><h3>{{ s.titulo }}</h3><p>{{ s.descripcion }}</p></article> }
+  </div>
+</section>
+
+<section>
+  <h2>{{ i.t('Así trabajamos', 'How we work') }}</h2>
+  <div class="rejilla">
+    @for (f of fotos; track f[0]) {
+      <figure class="foto"><img [src]="'img/' + f[0]" [alt]="f[1]" loading="lazy"><figcaption><strong>{{ f[1] }}</strong>{{ f[2] }}</figcaption></figure>
+    }
+  </div>
+</section>
+
+<section>
+  <h2>{{ i.t('Tienda para mascotas', 'Pet shop') }}</h2>
+  <div class="rejilla">
+    <a class="foto" routerLink="/tienda" [queryParams]="{ especie: 'Perro' }"><img src="img/para-perro.jpg" alt=""><span><strong>Para tu perro</strong>Alimentos, paseos y juegos</span></a>
+    <a class="foto" routerLink="/tienda" [queryParams]="{ especie: 'Gato' }"><img src="img/para-gato-balto.jpg" alt=""><span><strong>Para tu gato</strong>Alimentos, higiene y accesorios</span></a>
+  </div>
+</section>
+
+<section id="nosotros" class="card">
+  <h2>Porque ellos también son familia.</h2>
+  <p>Somos BALTO Veterinaria, en Juliaca. Acompañamos el cuidado de tu mascota con medicina veterinaria, diagnóstico, cirugía y hospitalización.</p>
+  <p>Creemos en una atención cercana y en conversar contigo sobre lo que necesita.</p>
+</section>
+
+<section>
+  <h2>{{ i.t('Historias que nos acompañan', 'Stories that stay with us') }}</h2>
+  <div class="rejilla">
+    @for (x of historias(); track x.id) { <figure class="foto"><img [src]="x.imagen" [alt]="x.titulo" loading="lazy"><figcaption><strong>{{ x.titulo }}</strong>{{ x.descripcion }}</figcaption></figure> }
+  </div>
+</section>
+
+<section class="rejilla">
+  <article class="card"><h3>★★★★☆ {{ i.t('Reseñas en Google', 'Google reviews') }}</h3><p>4,3 de 5 · 50 reseñas (al 24-11-2026)</p><a [href]="negocio.mapa" target="_blank" rel="noopener">{{ i.t('Ver reseñas', 'Read reviews') }}</a></article>
+  <article class="card"><h3>{{ i.t('Medios de pago', 'Payment methods') }}</h3><p>{{ i.t('Pedidos web: paga al recoger o coordina por Yape. En el local: tarjeta, Yape, transferencia y efectivo.', 'Web orders: pay at pickup or by Yape. In store: card, Yape, bank transfer and cash.') }}</p></article>
+</section>
+
+<section id="ubicacion">
+  <h2>Nos vemos en Juliaca.</h2>
+  <div class="hero">
+    <img src="img/clinica-fachada-2.webp" alt="Fachada de BALTO Veterinaria" loading="lazy">
+    <div>
+      @for (d of negocio.direcciones; track d; let i = $index) { <h3>{{ i ? 'Segunda sede' : 'Sede central' }}</h3><p>{{ d }}</p> }
+      <h3>Horarios</h3><p>Hospitalización: 24 horas<br>Tienda y consultorio: {{ negocio.horario }}</p>
+      <a class="boton" [href]="negocio.mapa" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+  </div>
+</section>
+<iframe class="mapa" title="Mapa de BALTO Veterinaria" [src]="mapaIncrustado" loading="lazy"></iframe>

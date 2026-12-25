@@ -1,0 +1,25 @@
+<section class="card">
+  <h2>{{ i.t('Tu carrito', 'Your cart') }}</h2>
+  <table>
+    <thead><tr><th>{{ i.t('Producto', 'Product') }}</th><th>{{ i.t('Precio', 'Price') }}</th><th>{{ i.t('Cantidad', 'Quantity') }}</th><th>{{ i.t('Importe', 'Amount') }}</th></tr></thead>
+    <tbody>
+      @for (l of carrito.lineas(); track l.id) {
+        <tr><td>{{ l.nombre }}</td><td>{{ l.precio | number:'1.2-2' }}</td>
+          <td><span class="acciones"><button class="secundario" (click)="carrito.cambiar(l.id, l.cantidad - 1)" aria-label="Quitar uno">−</button>{{ l.cantidad }}<button class="secundario" (click)="carrito.cambiar(l.id, l.cantidad + 1)" aria-label="Agregar uno">+</button></span></td>
+          <td>{{ l.cantidad * l.precio | number:'1.2-2' }}</td></tr>
+      } @empty { <tr><td colspan="4">{{ i.t('Tu carrito está vacío.', 'Your cart is empty.') }} <a routerLink="/tienda">{{ i.t('Ir a la tienda', 'Go to the shop') }}</a></td></tr> }
+    </tbody>
+  </table>
+  @if (carrito.lineas().length) {
+    <p><strong>Total: S/ {{ carrito.total() | number:'1.2-2' }}</strong></p>
+    @if (sesion.sesion()) {
+      <div class="form estrecha">
+        <label>DNI / RUC <input [(ngModel)]="documento" inputmode="numeric"></label>
+        <label>{{ i.t('Teléfono', 'Phone') }} <input [(ngModel)]="telefono" inputmode="tel"></label>
+        <button (click)="pedir()">{{ i.t('Confirmar pedido', 'Place order') }}</button>
+      </div>
+    } @else {
+      <a class="boton" routerLink="/cuenta">{{ i.t('Inicia sesión para pedir', 'Sign in to order') }}</a>
+    }
+  }
+</section>

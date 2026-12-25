@@ -1,4 +1,16 @@
-<header class="barra"><strong>Microservicios · Frontend</strong><nav><a routerLink="/categorias" routerLinkActive="activo">Categorías</a><a routerLink="/productos" routerLinkActive="activo">Productos</a></nav></header>
+<header class="barra"><a class="marca" routerLink="/"><span class="lobo"><img src="logo-balto.webp" alt=""></span><span><strong>BALTO.</strong><small>VETERINARIA</small></span></a><nav>
+<a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">{{ i.t('Inicio', 'Home') }}</a>
+<a routerLink="/" fragment="servicios">{{ i.t('Servicios', 'Services') }}</a>
+<a routerLink="/" fragment="nosotros">{{ i.t('Nosotros', 'About us') }}</a>
+<a routerLink="/" fragment="ubicacion">{{ i.t('Encuéntranos', 'Find us') }}</a>
+<a routerLink="/tienda" routerLinkActive="activo">{{ i.t('Tienda', 'Shop') }}</a>
+<a routerLink="/carrito" routerLinkActive="activo">{{ i.t('Carrito', 'Cart') }} ({{ carrito.unidades() }})</a>
+<a routerLink="/cuenta" routerLinkActive="activo">{{ sesion.sesion()?.nombre ?? i.t('Mi cuenta', 'My account') }}</a>
+<button class="secundario idioma" (click)="i.cambiar()">{{ i.ingles() ? 'ES' : 'EN' }}</button>
+</nav>
+@if (sesion.admin()) { <nav class="admin">Administrar: <a routerLink="/pedidos" routerLinkActive="activo">Pedidos</a><a routerLink="/categorias" routerLinkActive="activo">Categorías</a><a routerLink="/productos" routerLinkActive="activo">Productos</a><a routerLink="/clientes" routerLinkActive="activo">Clientes</a><a routerLink="/proveedores" routerLinkActive="activo">Proveedores</a><a routerLink="/compras" routerLinkActive="activo">Compras</a><a routerLink="/ventas" routerLinkActive="activo">Ventas</a><a routerLink="/inventario" routerLinkActive="activo">Inventario</a><a routerLink="/caja" routerLinkActive="activo">Caja</a></nav> }</header>
 @if (loading.cargando()) { <div class="cargando">Cargando…</div> }
 @if (notificacion.actual(); as n) { <div class="aviso" [class.error]="n.tipo === 'error'" (click)="notificacion.cerrar()">{{ n.mensaje }}</div> }
 <main class="contenido"><router-outlet /></main>
+<footer class="pie"><strong>BALTO Veterinaria</strong><span>WhatsApp y llamadas: 986 866036</span><span>Juliaca, Puno</span></footer>
+<app-chat />
