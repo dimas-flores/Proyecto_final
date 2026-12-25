@@ -16,7 +16,7 @@ public class ProductoServiceImpl implements ProductoService {
     @Override public List<Producto> listar() { List<Producto> productos = repository.findAll(); productos.forEach(this::conCategoria); return productos; }
     @Override public Optional<Producto> buscarPorId(Integer id) { return repository.findById(id).map(this::conCategoria); }
     @Override public Producto guardar(Producto producto) { return repository.save(producto); }
-    @Override public Optional<Producto> actualizar(Integer id, Producto datos) { return repository.findById(id).map(p -> { p.setNombre(datos.getNombre()); p.setPrecio(datos.getPrecio()); p.setCategoriaId(datos.getCategoriaId()); return repository.save(p); }); }
+    @Override public Optional<Producto> actualizar(Integer id, Producto datos) { return repository.findById(id).map(p -> { p.setNombre(datos.getNombre()); p.setPrecio(datos.getPrecio()); p.setCategoriaId(datos.getCategoriaId()); p.setEspecie(datos.getEspecie()); p.setDescripcion(datos.getDescripcion()); p.setImagen(datos.getImagen()); return repository.save(p); }); }
     @Override public boolean eliminar(Integer id) { if (!repository.existsById(id)) return false; repository.deleteById(id); return true; }
     private Producto conCategoria(Producto producto) { producto.setCategoria(categoriaFeign.buscarPorId(producto.getCategoriaId())); return producto; }
 }

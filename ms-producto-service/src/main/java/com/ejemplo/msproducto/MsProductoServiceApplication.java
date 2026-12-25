@@ -10,5 +10,7 @@ import org.springframework.cloud.openfeign.EnableFeignClients;
 @EnableFeignClients
 @OpenAPIDefinition(info = @Info(title = "API Producto", version = "1.0", description = "Microservicio de producto"))
 public class MsProductoServiceApplication {
-    public static void main(String[] args) { SpringApplication.run(MsProductoServiceApplication.class, args); }
+    public static void main(String[] args) { // El Config Server indica MariaDB, pero la base es MySQL: sin esto no se agregan columnas nuevas.
+        System.setProperty("spring.jpa.database-platform", "org.hibernate.dialect.MySQLDialect");
+        SpringApplication.run(MsProductoServiceApplication.class, args); }
 }

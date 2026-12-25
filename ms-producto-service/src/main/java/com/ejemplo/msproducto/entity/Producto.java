@@ -13,6 +13,9 @@ public class Producto {
     private String nombre;
     private Double precio;
     private Integer categoriaId;
+    private String especie;
+    @jakarta.persistence.Column(length = 1000) private String descripcion;
+    private String imagen;
     @Transient private Categoria categoria;
     public Integer getId() { return id; }
     public void setId(Integer id) { this.id = id; }
@@ -22,6 +25,12 @@ public class Producto {
     public void setPrecio(Double precio) { this.precio = precio; }
     public Integer getCategoriaId() { return categoriaId; }
     public void setCategoriaId(Integer categoriaId) { this.categoriaId = categoriaId; }
+    public String getEspecie() { return especie; }
+    public void setEspecie(String especie) { this.especie = especie; }
+    public String getDescripcion() { return descripcion; }
+    public void setDescripcion(String descripcion) { this.descripcion = descripcion; }
+    public String getImagen() { return imagen; }
+    public void setImagen(String imagen) { this.imagen = imagen; }
     public Categoria getCategoria() { return categoria; }
     public void setCategoria(Categoria categoria) { this.categoria = categoria; }
 }
