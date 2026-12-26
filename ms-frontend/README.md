@@ -1,59 +1,28 @@
-# MsFrontend
+# Interfaz de gestión comercial
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.1.
+Frontend Angular del [sistema de gestión comercial con microservicios](../README.md). Consume las APIs del backend a través del Gateway.
 
-## Development server .
+## Desarrollo local
 
-To start a local development server, run:
+Necesitas Node.js y npm compatibles con [package.json](package.json), además del backend iniciado según la guía principal.
 
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+1. Ajusta `apiUrl` en `src/environments/environment.development.ts` al puerto del Gateway. Actualmente apunta a `http://localhost:8090`; el backend declara 8080 por defecto.
+2. Instala las dependencias e inicia Angular:
 
 ```bash
-ng generate component component-name
+npm ci
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Abre <http://localhost:4200>.
+
+## Compilación y pruebas
 
 ```bash
-ng generate --help
+npm run build
+npm test
 ```
 
-## Building
+La compilación de producción utiliza `src/environments/environment.ts`, donde también debes revisar la URL de la API. Los archivos de salida se generan en `dist/`.
 
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+El comando de pruebas ejecuta la configuración de Vitest del proyecto; la existencia del comando no implica que todos los flujos funcionales estén cubiertos.
